@@ -14,8 +14,8 @@ DB_TYPE_MARIADB      = "MariaDB"
 DB_TYPE_POSTGRESQL   = "PostgreSQL"
 
 ### settings
-jira    = "ZBXNEXT-10665" # <-- check this!
-db_type = DB_TYPE_POSTGRESQL # <-- check this!
+jira    = "ZBXNEXT-10936" # <-- check this!
+db_type = DB_TYPE_MARIADB # <-- check this!
 author  = "mprihodko"
 
 # New values to set
@@ -40,12 +40,12 @@ elif db_type == DB_TYPE_TIMESCALE:
         ("master",      "8.1", "2.32", "2.32.x", "23299"), # <-- check this!
     )
 elif db_type == DB_TYPE_MARIADB:
-    # TODO: add new branches
     versions = (
-        ("release/6.0", "6.0", "13.0", "13.00.xx", "130099"), # <-- check this!
-        ("release/7.0", "7.0", "13.0", "13.00.xx", "130099"), # <-- check this!
-        ("release/7.4", "7.4", "13.0", "13.00.xx", "130099"), # <-- check this!
-        ("master",      "7.5", "13.0", "13.0.x",  "130099"), # <-- check this!
+        ("release/6.0", "6.0", "13.1", "13.01.xx", "130199"), # <-- check this!
+        ("release/7.0", "7.0", "13.1", "13.01.xx", "130199"), # <-- check this!
+        ("release/7.4", "7.4", "13.1", "13.01.xx", "130199"), # <-- check this!
+        ("release/8.0", "8.0", "13.1", "13.1.x",   "130199"), # <-- check this!
+        ("master",      "8.1", "13.1", "13.1.x",   "130199"), # <-- check this!
     )
 elif db_type == DB_TYPE_POSTGRESQL:
     versions = (
