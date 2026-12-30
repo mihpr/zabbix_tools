@@ -13,10 +13,11 @@ DB_TYPE_TIMESCALE    = "TimescaleDB"
 DB_TYPE_MARIADB      = "MariaDB"
 DB_TYPE_POSTGRESQL   = "PostgreSQL"
 DB_TYPE_CLICKHOUSE   = "ClickHouse"
+DB_TYPE_ELASTIC      = "Elasticsearch"
 
 ### settings
-jira    = "ZBXNEXT-10965" # <-- check this!
-db_type = DB_TYPE_CLICKHOUSE # <-- check this!
+jira    = "ZBXNEXT-10967" # <-- check this!
+db_type = DB_TYPE_ELASTIC # <-- check this!
 author  = "mprihodko"
 
 # New values to set
@@ -61,6 +62,11 @@ elif db_type == DB_TYPE_CLICKHOUSE:
         ("release/8.0", "8.0", "26.11", "26.11.x.x", "26011999"), # <-- check this!
         ("master",      "8.1", "26.11", "26.11.x.x", "26011999"), # <-- check this!
     )
+elif db_type == DB_TYPE_ELASTIC:
+    versions = (
+        ("release/8.0", "8.0", "9.6", "9.6.x", "90699"), # <-- check this!
+        ("master",      "8.1", "9.6", "9.6.x", "90699"), # <-- check this!
+    )
 else:
     print(f"Error: unsupported db_type '{db_type}'")
     sys.exit(1)
@@ -77,6 +83,8 @@ def components_get():
     elif db_type == DB_TYPE_POSTGRESQL:
         components = 'A......PS.'
     elif db_type == DB_TYPE_CLICKHOUSE:
+        components = 'A.......S.'
+    elif db_type == DB_TYPE_ELASTIC:
         components = 'A.......S.'
     else:
         raise ValueError(f"Error: unsupported db_type '{db_type}'")
@@ -149,6 +157,9 @@ def version_replace(max_ver_str, max_ver_int):
     elif db_type == DB_TYPE_CLICKHOUSE:
         content = replace_define_str(content, 'ZBX_CLICKHOUSE_MAX_VERSION_STR', max_ver_str)
         content = replace_define_int(content, 'ZBX_CLICKHOUSE_MAX_VERSION', max_ver_int)
+    elif db_type == DB_TYPE_ELASTIC:
+        content = replace_define_str(content, 'ZBX_ELASTIC_MAX_VERSION_STR', max_ver_str)
+        content = replace_define_int(content, 'ZBX_ELASTIC_MAX_VERSION', max_ver_int)
     else:
         raise ValueError(f"Error: unsupported db_type '{db_type}'")
 
